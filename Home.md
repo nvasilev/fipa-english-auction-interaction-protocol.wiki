@@ -48,7 +48,7 @@ Both implementations of the protocol (from the point of view of the producer, an
 
 This protocol is implemented by the class {{{ProducerBehaviour}}}, which inherit the class {{{FSMBehaviour}}}. The diagram of the states is the following:
 
-![](nvasilev/fipa-english-auction-interaction-protocol/resources/images/diagrams/state/state-diagram-prodcons-producer.png)
+![](./resources/images/diagrams/state/state-diagram-prodcons-producer.png)
 
 According to the {{{English Auction IP}}} protocol specification, if there is winner in the auction the protocol have to prepare an {{{ACLMessage}}} message with performative  {{{REQUEST}}}, which will be used as a initialization message by the {{{Request IP}}} protocol. 
 
