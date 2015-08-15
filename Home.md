@@ -75,7 +75,7 @@ Also this class declare several abstract methods which must be implemented by th
 
 This protocol implements the class {{{ConsumerBehaviour}}}, which inherits the class {{{FSMBehaviour}}}. The state diagram is the following:
 
-![](./resources/images/diagrams/state/state-diagram-prodcons-consumer.png]
+![](resources/images/diagrams/state/state-diagram-prodcons-consumer.png]
 
 The model of the consumer side is similar to the one of producer side. Before the termination of the behaviour {{{English Auction IP}}} the agent "knows" whether it is winner or not. If it is not winner, the protocol {{{ConsumerBehaviour}}} terminates. If the agent is winner is executed the protocol {{{Request IP}}}. During the initialization of the protocol {{{Request IP}}} is expected a {{{REQUEST}}} message which should arrive from the producer. Afterwards starts the communication between the agents between which will be performed the payment.
 
