@@ -50,6 +50,8 @@ This protocol is implemented by the class {{{ProducerBehaviour}}}, which inherit
 
 ![](./resources/images/diagrams/state/state-diagram-prodcons-producer.png)
 
+![](./resources/images/diagrams/state/state-diagram-prodcons-producer.png)
+
 According to the {{{English Auction IP}}} protocol specification, if there is winner in the auction the protocol have to prepare an {{{ACLMessage}}} message with performative  {{{REQUEST}}}, which will be used as a initialization message by the {{{Request IP}}} protocol. 
 
 If there is a winner, the {{{English Auction IP}}} protocol creates the {{{REQUEST}}} message and stores it in the coordination memory. Afterwards is executed the other protocol (behaviour) - {{{Request IP}}}. It uses the previously stored message to start with the winner the communication related to the payment. After that the termination of the {{{Request IP}}},  from the  {{{ProducerBehaviour}}} terminates as well.
