@@ -21,9 +21,6 @@ During the implementation of our course-task, we tried to decouple as much as po
 
 The concrete task, which was the reason for the implementation of the FIPA specification is: there are given number of producers of some goods, and correspondingly given number of consumers. It is needed to be developed negotiation protocol between the producers and the consumers for the price of the goods.
 
-# Content =
-<wiki:toc max_depth="4" />
-
 # Concrete Task-Solution Details 
 
 The communication protocol between the producer and the consumers is chosen to be of the type English Auction, in which the producer offers its production on a given initial price `$0` and sells it to consumers, who correspondingly starts to bid up the price. At the end the consumer, who has offered highest price, win the bidding and receive the goods.
