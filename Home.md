@@ -57,7 +57,7 @@ If there is a winner, the `English Auction IP` protocol creates the `REQUEST` me
 If there is no `REQUEST` message the `ProducerBehaviour` protocol (behaviour) terminates directly.
 
 This is the declaration of the `enum`:
-```
+```java
     public enum AuctionTerminationEvent {
 	NO_WINNER,
 	WINNER_REFUSE_TO_PAY,
@@ -195,7 +195,7 @@ The agents have to create the behaviours using the respective constructors of th
 
 The producer's behaviour can be used in the following manner:
 
-```
+```java
 public class ProducerAgent extends Agent {
 
     // --- Constructor ---------------------------------------------------------
@@ -233,7 +233,7 @@ The class `ProducerMockAgent` is an simple example of a producer agent.
 
 The consumer's behaviour can be used in the following manner:
 
-```
+```java
 public class ConsumerAgent extends Agent {
 
     // --- Constructors --------------------------------------------------------
