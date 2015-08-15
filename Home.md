@@ -28,8 +28,8 @@ The communication protocol between the producer and the consumers is chosen to b
 # Protocol Model 
 
 The model (for the both sides - producer and consumer) consists of implementation of two sub-protocols (realized as behaviours):
- * [http://www.fipa.org/specs/fipa00031/XC00031F.html FIPA English Auction Interaction Protocol]
- * [http://www.fipa.org/specs/fipa00026/SC00026H.html FIPA Request Interaction Protocol]
+ * [FIPA English Auction Interaction Protocol](http://www.fipa.org/specs/fipa00031/XC00031F.html)
+ * [FIPA Request Interaction Protocol](http://www.fipa.org/specs/fipa00026/SC00026H.html)
 
 The first protocol implements the auction. The second is responsible for the execution of the payment.
 
@@ -115,7 +115,7 @@ Each of the states is a behaviour (which in most of the cases inherits from `jad
 
 ## Model of the FIPA Request Interaction Protocol 
 
-At this moment, the specification of the protocol is with status "Standard", thus there is implementation of in the used `Jade` distribution. According to [http://jade.tilab.com/doc/programmersguide.pdf JADE Programmer's Guide], in order to implement this protocol are needed to be used the classes `jade.proto.AchieveREInitiator` and `jade.proto.AchieveREResponder`. For that reason were used these classes.
+At this moment, the specification of the protocol is with status "Standard", thus there is implementation of in the used `Jade` distribution. According to [JADE Programmer's Guide](http://jade.tilab.com/doc/programmersguide.pdf), in order to implement this protocol are needed to be used the classes `jade.proto.AchieveREInitiator` and `jade.proto.AchieveREResponder`. For that reason were used these classes.
 
 ### Producer Side 
 
