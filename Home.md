@@ -49,7 +49,7 @@ Both implementations of the protocol (from the point of view of the producer, an
 This protocol is implemented by the class `ProducerBehaviour`, which inherit the class `FSMBehaviour`. The diagram of the states is the following:
 
 ![](wiki/resources/images/diagrams/state/state-diagram-prodcons-producer.png)
-[Expand Image](wiki/resources/images/diagrams/state/state-diagram-prodcons-producer.png)
+<br/>[Expand Image](wiki/resources/images/diagrams/state/state-diagram-prodcons-producer.png)
 
 According to the `English Auction IP` protocol specification, if there is winner in the auction the protocol have to prepare an `ACLMessage` message with performative  `REQUEST`, which will be used as a initialization message by the `Request IP` protocol. 
 
@@ -77,7 +77,7 @@ Also this class declare several abstract methods which must be implemented by th
 This protocol implements the class `ConsumerBehaviour`, which inherits the class `FSMBehaviour`. The state diagram is the following:
 
 ![](wiki/resources/images/diagrams/state/state-diagram-prodcons-consumer.png)
-[Expand Image](wiki/resources/images/diagrams/state/state-diagram-prodcons-consumer.png)
+<br/>[Expand Image](wiki/resources/images/diagrams/state/state-diagram-prodcons-consumer.png)
 
 The model of the consumer side is similar to the one of producer side. Before the termination of the behaviour `English Auction IP` the agent "knows" whether it is winner or not. If it is not winner, the protocol `ConsumerBehaviour` terminates. If the agent is winner is executed the protocol `Request IP`. During the initialization of the protocol `Request IP` is expected a `REQUEST` message which should arrive from the producer. Afterwards starts the communication between the agents between which will be performed the payment.
 
@@ -99,7 +99,7 @@ The main part of the protocol is implemented in the class `EnglishAuctionInitiat
 The state diagram is the following:
 
 ![](wiki/resources/images/diagrams/state/state-diagram-english-auction-initiator.png)
-[Expand Image](wiki/resources/images/diagrams/state/state-diagram-english-auction-initiator.png)
+<br/>[Expand Image](wiki/resources/images/diagrams/state/state-diagram-english-auction-initiator.png)
 
 Each of the states is a behaviour (which in most of the cases inherit from `jade.core.behaviours.OneShotBehaviour`). Again as shared memory is used an object of type `jade.core.behaviours.DataStore`. In fact this `DataStore` is used by `ProducerBehaviour` as well.
 
@@ -112,7 +112,7 @@ The main part of the protocol is implemented in the class `EnglishAuctionPartici
 The state diagram is the following:
 
 ![](wiki/resources/images/diagrams/state/state-diagram-english-auction-participant.png)
-[Expand Image](wiki/resources/images/diagrams/state/state-diagram-english-auction-participant.png)
+<br/>[Expand Image](wiki/resources/images/diagrams/state/state-diagram-english-auction-participant.png)
 
 Each of the states is a behaviour (which in most of the cases inherits from `jade.core.behaviours.OneShotBehaviour`). Again, as a shared memory is used the object of type `jade.core.behaviours.DataStore`. This memory is used by the `ConsumerBehaviour` as well.
 
@@ -141,7 +141,7 @@ The class `RequestInteractionProtocolResponderImpl` uses the methods of the clas
 The architecture of the protocol `Producer-Consumer` is the following:
 
 ![](wiki/resources/images/diagrams/class/class-diagram-prodcons-protocol.png)
-[Expand Image](wiki/resources/images/diagrams/class/class-diagram-prodcons-protocol.png)
+<br/>[Expand Image](wiki/resources/images/diagrams/class/class-diagram-prodcons-protocol.png)
 
 All the classes from this protocol use the standard `Java logging`. Its configuration could be modified in the class `ProdConsConfiguration`.
 
@@ -290,7 +290,7 @@ In the folder `examples` there is a demonstration how is used the protocol `Prod
 In the package `agentes09.negotiation.ProdConsProtocol.mock.agents` are implemented several fake agents:
 
 ![](wiki/resources/images/diagrams/class/class-diagram-examples-mock-agents.png)
-[Expand Image](wiki/resources/images/diagrams/class/class-diagram-examples-mock-agents.png)
+<br/>[Expand Image](wiki/resources/images/diagrams/class/class-diagram-examples-mock-agents.png)
 
 Here there is short description of the classes from the diagram:
  * `MockAgent` - a fake agent which registers itself in `DFService`.
