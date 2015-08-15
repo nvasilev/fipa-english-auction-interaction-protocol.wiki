@@ -329,7 +329,8 @@ In each of the outputs can be seen that the agents `lazy-agent` and `sleepy-agen
 
 This is an output after the execution of the class `ExampleProdConsWinnerRefuseToPay`:
 
-[http://fipa-english-auction-interaction-protocol.googlecode.com/svn/resources/examples-sinffer/example-prod-cons-interaction-refuse.png)
+![](wiki/resources/examples-sinffer/example-prod-cons-interaction-refuse.png)
+<br/>[Expand Image](wiki/resources/examples-sinffer/example-prod-cons-interaction-refuse.png)
 
 It can be see seen that the last message sent by the winner consumer is with performative  `REFUSE`.
 
@@ -337,7 +338,8 @@ It can be see seen that the last message sent by the winner consumer is with per
 
 This is an output from the execution of the class `ExampleProdConsPaymentFails`:
 
-[http://fipa-english-auction-interaction-protocol.googlecode.com/svn/resources/examples-sinffer/example-prod-cons-interaction-failure.png)
+![](wiki/resources/examples-sinffer/example-prod-cons-interaction-failure.png)
+<br/>[Expand Image](wiki/resources/examples-sinffer/example-prod-cons-interaction-failure.png)
 
 It can be seen that the last message sent by the consumer-winner is with performative `FAILURE`.
 
@@ -345,7 +347,8 @@ It can be seen that the last message sent by the consumer-winner is with perform
 
 This is an output from the execution of the class `ExampleProdConsOK`:
 
-[http://fipa-english-auction-interaction-protocol.googlecode.com/svn/resources/examples-sinffer/example-prod-cons-interaction-ok.png)
+![](wiki//resources/examples-sinffer/example-prod-cons-interaction-ok.png)
+<br/>[Expand Image](wiki/resources/examples-sinffer/example-prod-cons-interaction-ok.png)
 
 It can be seen that the last message sent by the consumer-winner is with performative `INFORM`, which means that the payment is terminated successfully.
 
