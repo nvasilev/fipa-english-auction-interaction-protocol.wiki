@@ -1,34 +1,34 @@
-#summary FIPA English Auction Interaction Protocol
+# FIPA English Auction Interaction Protocol
 (implementation by Nikolay Vasilev and Rubén Ríos)
 
 *NOTE: * This document still is in status `draft` which means that there could be parts which are not translated properly or which need rewriting. But with little bit of patience, soon this will be changed. We keep working on it. All suggestions, improvements and fixes found by the users of our code (or this short manual) are very welcomed! :)
 
-= The Story =
+# The Story
 
 This project was created after the implementation of concrete task, which was given as final project for the subject "Multi-agent Systems Programming", in the Ms. Sc. program "Software Engineering and Artificial Intelligence" (2008-2009) at University of Málaga, Spain.
 
-= Motivation =
+# Motivation 
 
 The reason which forced us to create this project was that at the moment of the implementation of our task (June 2009), we needed JADE-based implementation of the FIPA English Auction Interaction Protocol. Unfortunately nowhere in Internet we found such one (at least open source and free one). There was only the experimental protocol *specification* available on the official FIPA site. For that reason we have developed our own implementation of the protocol. We decided to publish it, in order to help to other fans of the Multi-agent System development who use JADE as programming language and who need this implementation. 
 
 (We have to note, that the original version of this document was written in Spanish, but we decided to translate it in English as well. Correspondingly the original Spanish version is going to be kept in this wiki, but the updates on the document first would appear here, and later there)
 
-= Purpose =
+# Purpose 
 
 During the implementation of our course-task, we tried to decouple as much as possible the implementation of the protocol from our specific-task domain logic in order the latter, to be able to evolve independently and to not affect (neither to be affected) by the domain logic to which it is applied. The idea is if there are further changes in the FIPA specification, they to be applied to our implementation without affecting the rest of the logic.
 
-= Concrete Task =
+# Concrete Task 
 
 The concrete task, which was the reason for the implementation of the FIPA specification is: there are given number of producers of some goods, and correspondingly given number of consumers. It is needed to be developed negotiation protocol between the producers and the consumers for the price of the goods.
 
-= Content =
+# Content =
 <wiki:toc max_depth="4" />
 
-= Concrete Task-Solution Details =
+# Concrete Task-Solution Details 
 
 The communication protocol between the producer and the consumers is chosen to be of the type English Auction, in which the producer offers its production on a given initial price `$0` and sells it to consumers, who correspondingly starts to bid up the price. At the end the consumer, who has offered highest price, win the bidding and receive the goods.
 
-= Protocol Model =
+# Protocol Model 
 
 The model (for the both sides - producer and consumer) consists of implementation of two sub-protocols (realized as behaviours):
  * [http://www.fipa.org/specs/fipa00031/XC00031F.html FIPA English Auction Interaction Protocol]
@@ -40,11 +40,11 @@ In the beginning is executed the first protocol. If there is winner in the aucti
 
 Each of these protocols are implemented as a Finite State Machine (using the class `jade.core.behaviours.FSMBehaviour`). Each of the states is a behaviour (`jade.core.behaviours.Behaviour`). According to the definition, each finite state machine has primitive internal memory, which is used for coordination between the states. In our case, as memory used for coordination between the internal states, is used an object of the type `jade.core.behaviours.DataStore` (which de facto is a map of the type `jade.util.leap.HashMap`).
 
-== Producer-Consumer Protocol Model ===
+## Producer-Consumer Protocol Model
 
 Both implementations of the protocol (from the point of view of the producer, and correspondingly - of the consumer side) have similar structure.
 
-=== Producer Side ===
+### Producer Side 
 
 This protocol is implemented by the class `ProducerBehaviour`, which inherit the class `FSMBehaviour`. The diagram of the states is the following:
 
@@ -59,12 +59,12 @@ If there is no `REQUEST` message the `ProducerBehaviour` protocol (behaviour) te
 
 This is the declaration of the `enum`:
 ```java
-    public enum AuctionTerminationEvent {
+public enum AuctionTerminationEvent {
 	NO_WINNER,
 	WINNER_REFUSE_TO_PAY,
 	PAYMENT_FAILURE,
 	PAYMENT_OK
-    }
+}
 ```
 It is used in the communication between the agent and the behaviour. Its aim is to let the producer know how the auction has finished.
 
@@ -72,7 +72,7 @@ Also this class declare several abstract methods which must be implemented by th
  * `public double getPrice()` - each time invoked, this method returns a new price for the auction iteration.
  * `public void handleTerminateEvent(AuctionTerminationEvent)` - notifies the producer for the event of exit from the auction.
 
-=== Consumer Side ===
+### Consumer Side ###
 
 This protocol implements the class `ConsumerBehaviour`, which inherits the class `FSMBehaviour`. The state diagram is the following:
 
@@ -88,11 +88,11 @@ This class declares several abstract methods which must be implemented by the ag
  * `public boolean isReadyToPay(double)` - Checks whether the consumer is ready for the proposed payment or not.
  * `public boolean executePayment(AID,double)` - Executes the payment to the producer and returns `true` if the payment is successful and `false` otherwise.
 
-== Model of the FIPA English Auction Interaction Protocol ==
+## Model of the FIPA English Auction Interaction Protocol
 
 At this moment, the specification of the protocol is in status "Experimental" and so far there is no implementation in the used `Jade` distribution. For that reason the English auction protocol had to be implemented from scratch.
 
-=== Producer Side ===
+### Producer Side 
 
 The main part of the protocol is implemented in the class `EnglishAuctionInitiator` which inherits from the class `FSMBehaviour`. Although at the end the agent uses the class `EnglishAuctionInitiatorImpl` (which inherits from `EnglishAuctionInitiator`), which makes the connection between the protocol and the agent, using the methods defined in the class `ProducerBehaviour`.
 
@@ -105,7 +105,7 @@ Each of the states is a behaviour (which in most of the cases inherit from `jade
 
 The producer performs a `broadcast` to all agents registered in `DFService` independently of the name of the registered service.
 
-=== Consumer Side ===
+### Consumer Side 
 
 The main part of the protocol is implemented in the class `EnglishAuctionParticipant` which inherits from the class `FSMBehaviour`. Finally, the agent uses the class `EnglishAuctionParticipantImpl` (which inherits from `EnglishAuctionParticipant`), which connects the protocol and the agent, using the methods provided by the class `ConsumerBehaviour`.
 
@@ -116,11 +116,11 @@ The state diagram is the following:
 
 Each of the states is a behaviour (which in most of the cases inherits from `jade.core.behaviours.OneShotBehaviour`). Again, as a shared memory is used the object of type `jade.core.behaviours.DataStore`. This memory is used by the `ConsumerBehaviour` as well.
 
-== Model of the FIPA Request Interaction Protocol ==
+## Model of the FIPA Request Interaction Protocol 
 
 At this moment, the specification of the protocol is with status "Standard", thus there is implementation of in the used `Jade` distribution. According to [http://jade.tilab.com/doc/programmersguide.pdf JADE Programmer's Guide], in order to implement this protocol are needed to be used the classes `jade.proto.AchieveREInitiator` and `jade.proto.AchieveREResponder`. For that reason were used these classes.
 
-=== Producer Side ===
+### Producer Side 
 
 The main part of the protocol is implemented by the class `RequestInteractionProtocolInitiator` which inherits from the class `AchieveREInitiator`. In fact the agent uses the class `RequestInteractionProtocolInitiatorImpl` (which inherits from `RequestInteractionProtocolInitiator`), which is the connection between the protocol and the agent, using the methods defined in the class `ProducerBehaviour`.
 
@@ -128,7 +128,7 @@ In the beginning, the class `RequestInteractionProtocolInitiator` obtains the `R
 
 At the end of the execution, the class `RequestInteractionProtocolInitiatorImpl` uses the methods by the class `ProducerBehaviour` and notifies the producer agent for the exit of the payment.
 
-=== Consumer Side ===
+### Consumer Side 
 
 The main part of the protocol is implemented by the class `RequestInteractionProtocolResponder` which inherits from the class `AchieveREResponder`. In fact the agent uses the class `RequestInteractionProtocolResponderImpl` (which inherits from `RequestInteractionProtocolResponder`), which is the connection between the protocol and the agent, using the methods defined in the class `ConsumerBehaviour`.
 
@@ -136,7 +136,7 @@ At the beginning, the class `RequestInteractionProtocolResponder` receives the `
 
 The class `RequestInteractionProtocolResponderImpl` uses the methods of the class `ConsumerBehaviour` and "asks" the corresponding agent whether is ready to pay. Respectively if the answer is positive, the payment terminates successfully.
 
-= Architecture =
+# Architecture 
 
 The architecture of the protocol `Producer-Consumer` is the following:
 
@@ -147,7 +147,7 @@ All the classes from this protocol use the standard `Java logging`. Its configur
 
 The internal states of the English auction protocol (in the both sides - producer and consumer) are implemented as `nested classes`.
 
-== Nested Classes of the Producer ==
+## Nested Classes of the Producer 
 
 The nested classes by the producer side are implemented in the class `EnglishAuctionInitiator`. They are as follows:
  * `PrepareInitiations` - prepares the initiation messages of the protocol (with performative `INFORM`).
@@ -182,38 +182,36 @@ The nested classes by the side of the consumer are implemented in the class `Eng
  * `TerminateBiddingIteration` - terminates the current iteration of the auction and cleans the coordination memory from the temporary information stored during the iteration.
  * `ClosingInformHandler` - manages the message which closes the auction (message with performative `INFORM`).
 
-= Requirements =
+# Requirements 
 
-== Technical Requirements ==
+## Technical Requirements 
 
 This protocol is implemented using `Java SDK 1.6` and `Jade 3.7`.
 
-== Consumer's Requirements ==
+## Consumer's Requirements 
 
 In order to participate in an auction, *the consumer must register at least one service in `DFService`*.
 
-= Usage =
+# Usage 
 
 The agents have to create the behaviours using the respective constructors of the classes `ProducerBehaviour` and `ConsumerBehaviour`. The producer and consumer have to create an anonymous class (or just a class which inherits from the needed behaviour) implementing the abstract methods defined respectively in `ProducerBehaviour` and `ConsumerBehaviour`.
 
-== Usage by the Producer ==
+## Usage by the Producer 
 
 The producer's behaviour can be used in the following manner:
 
 ```java
 public class ProducerAgent extends Agent {
 
-    // --- Constructor ---------------------------------------------------------
-
     public ProducerAgent() {
     }
 
-    // --- Methods (Agent) -----------------------------------------------------
+    // --- Methods (Agent) ---
 
     @Override
     protected void setup() {
-	// ...
-	pb = new ProducerBehaviour(this) {
+		// ...
+		pb = new ProducerBehaviour(this) {
 
             @Override
             public double getPrice() {
@@ -225,33 +223,31 @@ public class ProducerAgent extends Agent {
             public void handleTerminateEvent(AuctionTerminationEvent event) {
                 // your handling of the exit event from the auction here
             }
-        };
-        addBehaviour(pb);
-	// ...
+	    };
+	    addBehaviour(pb);
+		// ...
     }
 }
 ```
 
 The class `ProducerMockAgent` is an simple example of a producer agent.
 
-== Usage by the Consumer ==
+## Usage by the Consumer
 
 The consumer's behaviour can be used in the following manner:
 
 ```java
 public class ConsumerAgent extends Agent {
 
-    // --- Constructors --------------------------------------------------------
-
     public ConsumerAgent() {
     }
 
-    // --- Methods (Agent) -----------------------------------------------------
+    // --- Methods (Agent) ---
 
     @Override
     protected void setup() {
-	// ...
-	ConsumerBehaviour cb = new ConsumerBehaviour(this) {
+		// ...
+		ConsumerBehaviour cb = new ConsumerBehaviour(this) {
 
             @Override
             public boolean isPriceAcceptable(double offeredPrice) {
@@ -270,22 +266,22 @@ public class ConsumerAgent extends Agent {
                 boolean isPaymentSuccessful = ...; // your implementation of the payment here
                 return isPaymentSuccessful;
             }
-        };
-	addBehaviour(cb);
-	// ...
+	    };
+		addBehaviour(cb);
+		// ...
     }
 }
 ```
 
 The class `ConsumerMockAgent` is an simple example of a consumer agent.
 
-= Examples =
+# Examples
 
 In the folder `examples` there is a demonstration how is used the protocol `Producer-Consumer`.
 
-== Clases ==
+## Clases 
 
-=== Fake Agent Classes ===
+### Fake Agent Classes 
 
 In the package `agentes09.negotiation.ProdConsProtocol.mock.agents` are implemented several fake agents:
 
@@ -307,7 +303,7 @@ Here there is short description of the classes from the diagram:
  * `SleepyAgent` - a fake fictitious agent which only "overhear" for messages.
  * `NotServicesRegisteredAgent` - a fake fictitious agent which does not register any service in `DFService` and for that reason later is not discovered by the producer agent. The aim of this agent is to demonstrate that if an agent does not register any service, it does not participate in the auction.
 
-=== Example Classes ===
+### Example Classes 
 
 The examples are in the package `agentes09.negotiation.ProdConsProtocol.examples`. The classes implement several general cases:
  * `ExampleProdCons` - an abstract class which prepares and tests the agents container.
@@ -318,14 +314,14 @@ The examples are in the package `agentes09.negotiation.ProdConsProtocol.examples
 
 All these classes are initialized by an agent of type `jade.tools.sniffer.Sniffer`, which intercepts the communication between the producer and consumers and visualize the message exchange between the agents.
 
-== Examples Output ==
+## Examples Output 
 
 Here is presented the output of the agent `Sniffer` in each of the examples (except the first one).
 
 In each of the outputs can be seen that the agents `lazy-agent` and `sleepy-agent`
 (as they are not consumers, but they have registered services in `DFService`) receive the messages from the auction. On the other hand, the agent named `no-registered` does not receive any message from the auction, because it has not registered any services in `DFService`.
 
-=== Example - The Consumer Rejects the Payment ===
+### Example - The Consumer Rejects the Payment
 
 This is an output after the execution of the class `ExampleProdConsWinnerRefuseToPay`:
 
@@ -334,7 +330,7 @@ This is an output after the execution of the class `ExampleProdConsWinnerRefuseT
 
 It can be see seen that the last message sent by the winner consumer is with performative  `REFUSE`.
 
-=== Example - Failure of the Consumer Payment ===
+### Example - Failure of the Consumer Payment
 
 This is an output from the execution of the class `ExampleProdConsPaymentFails`:
 
@@ -343,7 +339,7 @@ This is an output from the execution of the class `ExampleProdConsPaymentFails`:
 
 It can be seen that the last message sent by the consumer-winner is with performative `FAILURE`.
 
-=== Example - The Auction Terminates Successfully ===
+### Example - The Auction Terminates Successfully
 
 This is an output from the execution of the class `ExampleProdConsOK`:
 
@@ -352,7 +348,7 @@ This is an output from the execution of the class `ExampleProdConsOK`:
 
 It can be seen that the last message sent by the consumer-winner is with performative `INFORM`, which means that the payment is terminated successfully.
 
-= Future Works =
+# Future Works #
 
 The `Producer-Consumer` protocol could be improved in the following ways:
  * Could be separated the coordination memory which at the moment is used by the `Producer-Consumer` protocol (the classes `ProducerBehaviour` and `ConsumerBehaviour`) and its sub-protocols `FIPA English Auction IP` (`EnglishAuctionInitiator` and `EnglishAuctionParticipant`) and `FIPA Request IP` (`RequestInteractionProtocolInitiator` and `RequestInteractionProtocolResponder`). In other words, at the moment for example on the producer's side, the coordination memory of the behaviuor `ProducerBehaviour` which is used for communication between the sub-behaviours `EnglishAuctionInitiator` and `RequestInteractionProtocolInitiator`, is used as well for the coordination between the internal states (behaviours) of the `EnglishAuctionInitiator` y `RequestInteractionProtocolInitiator`. As a solution, it is possible in each of the classes `EnglishAuctionInitiator` and `RequestInteractionProtocolInitiator` to be created an object of type `jade.core.behaviours.DataStore`, which will be used for coordination of the internal states of these sub-protocols. In that way the coordination memory of `ProducerBehaviour` will contain only information related to the execution of the `ProducerBehaviour`. The situation of the classes which implements the consumer's side - `ConsumerBehaviour`, `EnglishAuctionParticipant` and `RequestInteractionProtocolResponder` is equivalent.
