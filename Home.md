@@ -165,7 +165,7 @@ The nested classes by the producer side are implemented in the class `EnglishAuc
  * `SendClosingInforms` - sends the messages for termination of the English auction to the consumers (message with performative `INFORM`).
  * `PrepareWinnerRequest` - prepares the message with performative `REQUEST` which will be used as initialization message by the protocol `Request Interaction Protocol`.
 
-== Nested Classes of the Consumer ==
+## Nested Classes of the Consumer
 
 The nested classes by the side of the consumer are implemented in the class `EnglishAuctionParticipant`. They are the following:
  * `InitInformReceiver` - receives the message with performative `INFORM` with which the producer starts the protocol.
@@ -212,7 +212,10 @@ public class ProducerAgent extends Agent {
 
             @Override
             public double getPrice() {
-                double newPrice = ...; // your calculation of the new price here
+				
+				// your calculation of the new price here
+                double newPrice = ...; 
+                
                 return newPrice;
             }
 
@@ -248,7 +251,10 @@ public class ConsumerAgent extends Agent {
 
             @Override
             public boolean isPriceAcceptable(double offeredPrice) {
-                boolean isAcceptable = ...; // your implementation here
+                
+                // your implementation here
+                boolean isAcceptable = ...; 
+                
                 return isAcceptable;
             }
 
@@ -260,7 +266,10 @@ public class ConsumerAgent extends Agent {
 
             @Override
             public boolean executePayment(AID aid, double price) {
-                boolean isPaymentSuccessful = ...; // your implementation of the payment here
+
+            	// your implementation of the payment here
+                boolean isPaymentSuccessful = ...; 
+                
                 return isPaymentSuccessful;
             }
 	    };
